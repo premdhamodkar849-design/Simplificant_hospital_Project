@@ -1,0 +1,356 @@
+/* ─── HIDE STREAMLIT SIDEBAR & PAGES NAV ───────────────────────────────────── */
+[data-testid="stSidebar"]         { display: none !important; }
+[data-testid="collapsedControl"]  { display: none !important; }
+[data-testid="stSidebarNav"]      { display: none !important; }
+section[data-testid="stSidebar"]  { display: none !important; }
+
+/* ─── GOOGLE FONTS ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ─── GLOBAL ────────────────────────────────────────────────────────────────── */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif !important;
+    color: #2C3E50 !important;
+}
+
+.stApp {
+    background-color: #F5F5F5 !important;
+}
+
+/* ─── HIDE STREAMLIT DEFAULT ELEMENTS ──────────────────────────────────────── */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header { visibility: hidden; }
+
+/* ─── TOP NAV BAR ───────────────────────────────────────────────────────────── */
+.top-nav {
+    background: #FFFFFF;
+    padding: 16px 32px;
+    border-bottom: 2px solid #F0F0F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+    border-radius: 0 0 16px 16px;
+}
+
+.nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #E23744 !important;
+    letter-spacing: -0.5px;
+}
+
+.nav-tagline {
+    font-size: 12px;
+    color: #95A5A6;
+    font-weight: 400;
+}
+
+/* ─── CARDS ─────────────────────────────────────────────────────────────────── */
+.hospital-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #F0F0F0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hospital-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.hospital-card.full {
+    opacity: 0.6;
+    background: #FAFAFA;
+}
+
+.hospital-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.hospital-meta {
+    font-size: 13px;
+    color: #95A5A6;
+    margin-bottom: 12px;
+}
+
+/* ─── BADGES ────────────────────────────────────────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+.badge-green  { background: #EAFAF1; color: #2ECC71; }
+.badge-orange { background: #FEF9E7; color: #F39C12; }
+.badge-red    { background: #FDECEA; color: #C0392B; }
+.badge-yellow { background: #FFFDE7; color: #F1C40F; }
+.badge-blue   { background: #EBF5FB; color: #1A73E8; }
+
+/* ─── LIVE DOT ANIMATION ────────────────────────────────────────────────────── */
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    animation: blink 1.2s infinite;
+}
+
+.live-dot-green  { background: #2ECC71; }
+.live-dot-orange { background: #F39C12; }
+.live-dot-red    { background: #C0392B; }
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+}
+
+/* ─── PULSE RING (Emergency) ────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4); }
+    70%  { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
+}
+
+.emergency-pulse {
+    animation: pulse-ring 1.5s infinite;
+    border: 2px solid #C0392B !important;
+}
+
+/* ─── QUEUE CARDS ───────────────────────────────────────────────────────────── */
+.queue-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid #E0E0E0;
+}
+
+.queue-card-emergency {
+    border-left: 4px solid #C0392B !important;
+    background: #FFFAFA;
+    animation: pulse-ring 1.5s infinite;
+}
+
+.queue-card-urgent {
+    border-left: 4px solid #F39C12 !important;
+    background: #FFFDF5;
+}
+
+.queue-card-normal {
+    border-left: 4px solid #2ECC71 !important;
+    background: #FAFFFE;
+}
+
+.token-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #E23744;
+}
+
+.patient-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2C3E50;
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────────────────────── */
+.stButton > button {
+    border-radius: 10px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+/* ─── TOKEN CARD ────────────────────────────────────────────────────────────── */
+.token-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 28px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+}
+
+.token-card-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.token-card-label {
+    font-size: 12px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ─── BED MATRIX ────────────────────────────────────────────────────────────── */
+.bed-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    padding: 16px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.bed-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    padding: 4px;
+}
+
+.bed-cell:hover { transform: scale(1.1); }
+.bed-available   { background: #EAFAF1; color: #2ECC71; border: 1px solid #2ECC71; }
+.bed-occupied    { background: #FDECEA; color: #C0392B; border: 1px solid #C0392B; }
+.bed-cleaning    { background: #FEF9E7; color: #F39C12; border: 1px solid #F39C12; }
+.bed-maintenance { background: #F0F0F0; color: #95A5A6; border: 1px solid #95A5A6; }
+
+/* ─── ALERT PAGER ───────────────────────────────────────────────────────────── */
+.alert-item {
+    border-left: 4px solid #F39C12;
+    padding: 12px 16px;
+    background: #FFFDF5;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+}
+
+.alert-item-critical {
+    border-left-color: #C0392B !important;
+    background: #FFFAFA !important;
+}
+
+.alert-type {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ─── SEARCH BAR ────────────────────────────────────────────────────────────── */
+.stTextInput > div > div > input {
+    border-radius: 30px !important;
+    border: 2px solid #E0E0E0 !important;
+    padding: 12px 20px !important;
+    font-size: 15px !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #E23744 !important;
+    box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.1) !important;
+}
+
+/* ─── SELECTBOX ─────────────────────────────────────────────────────────────── */
+.stSelectbox > div > div {
+    border-radius: 10px !important;
+    border: 2px solid #E0E0E0 !important;
+}
+
+/* ─── METRICS ───────────────────────────────────────────────────────────────── */
+.metric-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 4px solid #E23744;
+}
+
+.metric-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #E23744;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: #95A5A6;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ─── DIVIDER ───────────────────────────────────────────────────────────────── */
+.custom-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #E23744, #1A73E8);
+    border-radius: 2px;
+    margin: 16px 0;
+}
+
+/* ─── TOAST OVERRIDE ────────────────────────────────────────────────────────── */
+.stToast {
+    border-radius: 12px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────────────────── */
+.css-1d391kg {
+    background: #2C3E50 !important;
+}
+
+/* ─── RADIO BUTTONS ─────────────────────────────────────────────────────────── */
+.stRadio > div {
+    flex-direction: row !important;
+    gap: 16px !important;
+}
+
+.stRadio > div > label {
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 10px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stRadio > div > label:hover {
+    border-color: #E23744;
+    color: #E23744;
+}
